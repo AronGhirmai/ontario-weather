@@ -1,6 +1,39 @@
+@import 'leaflet/dist/leaflet.css';
+
 :root {
-  --background: #ffffff;
+  --background: #f0f4f8;
   --foreground: #171717;
+
+  /* Weather Themes - Animated Gradients */
+  --theme-clear-bg: linear-gradient(135deg, #4facfe 0%, #00f2fe 50%, #4facfe 100%);
+  --theme-clear-text: #ffffff;
+  --theme-clear-accent: #ffd700;
+
+  --theme-cloudy-bg: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #667eea 100%);
+  --theme-cloudy-text: #f0f0f0;
+  --theme-cloudy-accent: #a0aec0;
+
+  --theme-rain-bg: linear-gradient(135deg, #1a365d 0%, #2b6cb0 50%, #1a365d 100%);
+  --theme-rain-text: #e0e0e0;
+  --theme-rain-accent: #63b3ed;
+
+  --theme-snow-bg: linear-gradient(135deg, #e2e8f0 0%, #a0aec0 50%, #e2e8f0 100%);
+  --theme-snow-text: #2d3748;
+  --theme-snow-accent: #e2e8f0;
+
+  --theme-thunder-bg: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0c29 100%);
+  --theme-thunder-text: #ffd700;
+  --theme-thunder-accent: #f6e05e;
+
+  /* UI Colors */
+  --card-bg: rgba(255, 255, 255, 0.15);
+  --card-border: rgba(255, 255, 255, 0.2);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.8);
+
+  --alert-warning: #f6ad55;
+  --alert-critical: #fc8181;
+  --alert-advisory: #faf089;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,9 +52,10 @@ body {
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
 }
 
 * {
@@ -35,8 +69,269 @@ a {
   text-decoration: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+/* ======================= */
+/* ANIMATIONS & KEYFRAMES  */
+/* ======================= */
+
+/* Gradient Animation */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
   }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Pulse Animation */
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+/* Fade In Up */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Staggered Fade In */
+@keyframes stagger-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Float Animation */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Bounce In */
+@keyframes bounce-in {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Rain Effect */
+@keyframes rain-fall {
+  0% {
+    transform: translateY(-100%) translateX(0);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(100vh) translateX(-20px);
+    opacity: 0;
+  }
+}
+
+/* Snow Effect */
+@keyframes snow-fall {
+  0% {
+    transform: translateY(-10%) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(100vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Alert Badge Pulse */
+@keyframes alert-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    transform: scale(1);
+  }
+
+  50% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+    transform: scale(1.05);
+  }
+}
+
+/* ======================= */
+/* UTILITY CLASSES         */
+/* ======================= */
+
+/* Animated Background */
+.animated-bg {
+  background-size: 200% 200%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* Glass Panel */
+.glass-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Floating Element */
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Staggered Children Animation */
+.stagger-children>* {
+  animation: stagger-fade-in 0.5s ease forwards;
+  opacity: 0;
+}
+
+.stagger-children>*:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.stagger-children>*:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.stagger-children>*:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.stagger-children>*:nth-child(4) {
+  animation-delay: 0.2s;
+}
+
+.stagger-children>*:nth-child(5) {
+  animation-delay: 0.25s;
+}
+
+.stagger-children>*:nth-child(6) {
+  animation-delay: 0.3s;
+}
+
+.stagger-children>*:nth-child(7) {
+  animation-delay: 0.35s;
+}
+
+.stagger-children>*:nth-child(8) {
+  animation-delay: 0.4s;
+}
+
+.stagger-children>*:nth-child(9) {
+  animation-delay: 0.45s;
+}
+
+.stagger-children>*:nth-child(10) {
+  animation-delay: 0.5s;
+}
+
+/* Alert Badge Pulse */
+.alert-badge-pulse {
+  animation: alert-pulse 2s ease-in-out infinite;
+}
+
+/* Card Hover Effects */
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.card-hover:active {
+  transform: scale(0.98);
+}
+
+/* Marker Bounce */
+.marker-bounce {
+  animation: bounce-in 0.6s ease forwards;
+}
+
+/* Fade In Up */
+.fade-in-up {
+  animation: fade-in-up 0.6s ease forwards;
+}
+
+/* Weather Particle Containers */
+.weather-particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.rain-drop {
+  position: absolute;
+  width: 2px;
+  height: 20px;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.6));
+  animation: rain-fall 1s linear infinite;
+}
+
+.snow-flake {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: snow-fall 5s linear infinite;
 }
