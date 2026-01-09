@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useFavorites } from '@/hooks/useFavorites';
 import { getForecast, getWeatherCondition } from '@/lib/weather-service';
+import TemperatureDisplay from './TemperatureDisplay';
 
 export default function FavoritesSection() {
     const { favorites, isLoaded } = useFavorites();
@@ -35,7 +36,28 @@ export default function FavoritesSection() {
 
     }, [favorites, isLoaded]);
 
-    if (!isLoaded || favorites.length === 0) return null;
+    if (!isLoaded) {
+        return (
+            <section className="mb-8">
+                <h2 className="text-xl font-bold mb-4 px-2">Favorites</h2>
+                <div className="text-center py-8 text-gray-500 dark:text-gray-400">
+                    Loading...
+                </div>
+            </section>
+        );
+    }
+
+    if (favorites.length === 0) {
+        return (
+            <section className="mb-8">
+                <h2 className="text-xl font-bold mb-4 px-2">Favorites</h2>
+                <div className="text-center py-8 text-gray-500 dark:text-gray-400 rounded-2xl bg-white/50 dark:bg-black/20 backdrop-blur">
+                    <p className="text-lg mb-2">No favorites yet</p>
+                    <p className="text-sm opacity-80">Add cities to your favorites to see them here</p>
+                </div>
+            </section>
+        );
+    }
 
     return (
         <section className="mb-8">
@@ -57,7 +79,7 @@ export default function FavoritesSection() {
                                     <p className="text-sm opacity-90">{weather ? weather.condition : 'Loading...'}</p>
                                 </div>
                                 <div className="text-3xl font-bold">
-                                    {weather ? `${weather.temp}°` : '--'}
+                                    {weather ? <TemperatureDisplay celsius={weather.temp} showUnit={false} /> : '--'}
                                 </div>
                             </article>
                         </Link>

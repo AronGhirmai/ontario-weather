@@ -5,9 +5,11 @@ import { CityWeather } from '@/lib/types';
 import Link from 'next/link';
 import SearchBar from '@/components/SearchBar';
 import FavoritesSection from '@/components/FavoritesSection';
-import AlertBadge from '@/components/AlertBadge';
 import ViewToggle from '@/components/ViewToggle';
 import MapView from '@/components/MapView';
+import UnitToggle from '@/components/UnitToggle';
+import RefreshButton from '@/components/RefreshButton';
+import CityCard from '@/components/CityCard';
 
 interface PageProps {
   searchParams: Promise<{ view?: string }>;
@@ -65,6 +67,8 @@ export default async function Home(props: PageProps) {
       <header className="mb-6 flex justify-between items-center">
         <h1 className="text-3xl font-bold tracking-tight">Ontario Weather</h1>
         <div className="flex items-center gap-3">
+          <RefreshButton />
+          <UnitToggle />
           <ViewToggle />
           {/* Settings button */}
           <Link href="/settings" className="p-2 rounded-full bg-white/10 backdrop-blur hover:bg-white/20 transition-colors" aria-label="Settings">
@@ -84,54 +88,7 @@ export default async function Home(props: PageProps) {
             <h2 className="text-xl font-bold mb-4 mt-2 px-2">Ontario Overview</h2>
           </div>
           {citiesWithWeather.map((city, index) => (
-            <Link
-              key={city.id}
-              href={`/city/${city.id}`}
-              className="block h-full"
-              style={{ animationDelay: `${0.05 * (index + 1)}s` }}
-            >
-              <article
-                className={`
-                    h-full relative p-6 rounded-3xl overflow-hidden shadow-lg card-hover animated-bg
-                    ${city.error ? 'bg-gray-100 dark:bg-gray-800' : ''}
-                `}
-                style={!city.error && city.weather ? {
-                  background: `var(--theme-${city.weather.theme}-bg)`,
-                  color: `var(--theme-${city.weather.theme}-text)`
-                } : {}}>
-                <AlertBadge count={city.weather?.alertsCount || 0} />
-                {city.error ? (
-                  <div className="flex flex-col items-center justify-center p-8 text-gray-500">
-                    <span className="text-2xl mb-2">⚠️</span>
-                    <div>Failed to load {city.name}</div>
-                  </div>
-                ) : (
-                  <>
-                    <div className="flex justify-between items-start mb-8">
-                      <div>
-                        <h2 className="text-2xl font-semibold mb-1">{city.name}</h2>
-                        <p className="opacity-90 font-medium">{city.weather?.condition}</p>
-                      </div>
-                      <div className="text-4xl font-bold tracking-tighter">
-                        {city.weather?.temp}°
-                      </div>
-                    </div>
-
-                    <div className="flex justify-between items-end opacity-90 text-sm font-medium mt-auto">
-                      <div className="flex gap-3">
-                        <span>H:{city.weather?.high}°</span>
-                        <span>L:{city.weather?.low}°</span>
-                      </div>
-                      <div>
-                        {city.weather?.precip !== undefined && city.weather.precip > 0 ? (
-                          <span>💧 {city.weather.precip}%</span>
-                        ) : null}
-                      </div>
-                    </div>
-                  </>
-                )}
-              </article>
-            </Link>
+            <CityCard key={city.id} city={city} index={index} />
           ))}
         </div>
       )}

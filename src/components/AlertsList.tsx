@@ -1,7 +1,19 @@
 import { Alert } from "@/lib/types";
 
 export default function AlertsList({ alerts }: { alerts: Alert[] }) {
-    if (!alerts || alerts.length === 0) return null;
+    if (!alerts || alerts.length === 0) {
+        return (
+            <section className="mt-6 mb-8">
+                <h2 className="text-xl font-bold mb-4 opacity-90 flex items-center gap-2">
+                    <span className="text-2xl">⚠️</span> Active Alerts
+                </h2>
+                <div className="glass-panel text-center py-8">
+                    <p className="text-lg mb-2 opacity-80">No active alerts</p>
+                    <p className="text-sm opacity-60">All clear for this location</p>
+                </div>
+            </section>
+        );
+    }
 
     const getSeverityColor = (severity: string) => {
         switch (severity) {

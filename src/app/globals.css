@@ -218,6 +218,23 @@ a {
   animation: gradient-shift 8s ease infinite;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .animated-bg {
+    animation: none;
+  }
+  
+  .float-animation,
+  .fade-in-up,
+  .stagger-children > *,
+  .alert-badge-pulse {
+    animation: none;
+  }
+  
+  .card-hover:hover {
+    transform: none;
+  }
+}
+
 /* Glass Panel */
 .glass-panel {
   background: var(--card-bg);

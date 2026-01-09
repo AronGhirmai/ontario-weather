@@ -2,8 +2,10 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useUnit } from '@/contexts/UnitContext';
 
 export default function SettingsPage() {
+    const { unit, toggleUnit } = useUnit();
     const [settings, setSettings] = useState({
         notificationsEnabled: false,
         severeWeatherOnly: true,
@@ -38,6 +40,29 @@ export default function SettingsPage() {
             </header>
 
             <div className="space-y-6 max-w-md mx-auto">
+                <section className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm">
+                    <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
+                        <span>🌡️</span> Units
+                    </h2>
+
+                    <div className="space-y-6">
+                        <div
+                            onClick={toggleUnit}
+                            className="w-full flex items-center justify-between group cursor-pointer text-left select-none"
+                            role="button"
+                            tabIndex={0}
+                        >
+                            <div className="pr-4 flex-1">
+                                <div className="font-medium">Temperature Unit</div>
+                                <div className="text-sm opacity-60">Currently using {unit === 'celsius' ? 'Celsius (°C)' : 'Fahrenheit (°F)'}</div>
+                            </div>
+                            <div className="text-xl font-bold">
+                                {unit === 'celsius' ? '°C' : '°F'}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
                 <section className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-sm">
                     <h2 className="text-lg font-bold mb-4 flex items-center gap-2">
                         <span>🔔</span> Notifications

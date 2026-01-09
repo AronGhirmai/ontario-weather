@@ -14,11 +14,8 @@ export default function SearchBar() {
 
     useEffect(() => {
         const delayDebounceFn = setTimeout(async () => {
-            console.log('Debounce triggered for:', query);
             if (query.length >= 2) {
-                console.log('Fetching cities...');
                 const cities = await searchCities(query);
-                console.log('Cities found:', cities);
                 setResults(cities);
                 setIsOpen(true);
             } else {
